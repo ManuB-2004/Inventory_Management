@@ -1,0 +1,1 @@
+> java -cp "backend/classes;backend/mysql-connector-j-8.0.33.jar" MainServer

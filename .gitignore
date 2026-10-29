@@ -1,0 +1,32 @@
+# Compiled Java classes
+backend/classes/
+*.class
+
+# JAR files
+backend/*.jar
+
+# Log files
+backend/*.log
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database credentials (if using local config)
+backend/db.properties
+
+# Build outputs
+/target/
+/build/
+/out/
+
+# Environment files
+.env
+.env.local
