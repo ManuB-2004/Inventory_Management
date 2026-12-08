@@ -64,7 +64,3 @@ ON DUPLICATE KEY UPDATE
     image=VALUES(image), 
     category=VALUES(category), 
     stock=VALUES(stock);
-
-INSERT INTO users (name, email, password, role)
-VALUES ('Store Administrator', 'admin@inventory.com', 'Admin@123', 'ADMIN')
-ON DUPLICATE KEY UPDATE role='ADMIN';

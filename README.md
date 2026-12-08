@@ -83,12 +83,14 @@ inventory_management/
 ```sql
 SOURCE backend/setup.sql;
 ```
-3. Update database credentials in `backend/db/DBConnection.java` if needed:
-```java
-private static final String DEFAULT_URL = "jdbc:mysql://localhost:3306/ecommerce";
-private static final String DEFAULT_USER = "root";
-private static final String DEFAULT_PASS = "your_password";
+3. Configure the database connection in PowerShell before starting the backend:
+```powershell
+$env:DB_URL = "jdbc:mysql://localhost:3306/ecommerce?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+$env:DB_USER = "root"
+$env:DB_PASSWORD = "your_local_mysql_password"
+$env:ADMIN_PASSWORD = "choose_a_strong_admin_password"
 ```
+The server creates `admin@inventory.com` with the configured `ADMIN_PASSWORD` if that account does not exist. Keep these values out of GitHub.
 
 ### Running the Backend
 ```bash
@@ -110,10 +112,6 @@ npx serve .
 python -m http.server 3000
 ```
 Then visit `http://localhost:3000`
-
-### Default Admin Credentials
-- **Email:** admin@inventory.com
-- **Password:** Admin@123
 
 ## Security Features
 - **PBKDF2 Password Hashing** - Industry-standard with salt and iterations

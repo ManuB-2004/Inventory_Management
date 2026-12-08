@@ -675,23 +675,26 @@ public class MainServer {
                 statement.executeUpdate("ALTER TABLE orders ADD COLUMN status VARCHAR(20) NOT NULL DEFAULT 'PENDING'");
             } catch (SQLException ignored) {}
 
-            // Ensure Admin user
-            try (PreparedStatement checkAdmin = connection.prepareStatement("SELECT password FROM users WHERE email = ?")) {
-                checkAdmin.setString(1, "admin@inventory.com");
-                try (ResultSet rs = checkAdmin.executeQuery()) {
-                    if (!rs.next()) {
-                        String hashed = hashPassword("Admin@123");
-                        try (PreparedStatement insertAdmin = connection.prepareStatement(
-                                "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)")) {
-                            insertAdmin.setString(1, "Store Administrator");
-                            insertAdmin.setString(2, "admin@inventory.com");
-                            insertAdmin.setString(3, hashed);
-                            insertAdmin.setString(4, "ADMIN");
-                            insertAdmin.executeUpdate();
+            String adminPassword = System.getenv("ADMIN_PASSWORD");
+            if (adminPassword == null || adminPassword.isBlank()) {
+                System.err.println("ADMIN_PASSWORD is unset; skipping administrator account creation.");
+            } else {
+                try (PreparedStatement checkAdmin = connection.prepareStatement("SELECT password FROM users WHERE email = ?")) {
+                    checkAdmin.setString(1, "admin@inventory.com");
+                    try (ResultSet rs = checkAdmin.executeQuery()) {
+                        if (!rs.next()) {
+                            String hashed = hashPassword(adminPassword);
+                            try (PreparedStatement insertAdmin = connection.prepareStatement(
+                                    "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)")) {
+                                insertAdmin.setString(1, "Store Administrator");
+                                insertAdmin.setString(2, "admin@inventory.com");
+                                insertAdmin.setString(3, hashed);
+                                insertAdmin.setString(4, "ADMIN");
+                                insertAdmin.executeUpdate();
+                            }
+                        } else {
+                            statement.executeUpdate("UPDATE users SET role = 'ADMIN' WHERE email = 'admin@inventory.com'");
                         }
-                    } else {
-                        // Ensure role is admin
-                        statement.executeUpdate("UPDATE users SET role = 'ADMIN' WHERE email = 'admin@inventory.com'");
                     }
                 }
             }
