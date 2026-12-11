@@ -38,3 +38,5 @@ backend/TestTiDB.java
 .env.*
 *.log
 *.class
+
+!backend/mysql-connector-j-8.0.33.jar
