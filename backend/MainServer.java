@@ -34,26 +34,27 @@ public class MainServer {
         "{\"id\":2,\"name\":\"Stylish Backpack\",\"price\":49.99,\"image\":\"https://i.pinimg.com/originals/67/48/fe/6748feb7d802f3f95db5574680f3ad58.jpg\",\"category\":\"Apparel\",\"stock\":25}",
         "{\"id\":3,\"name\":\"Ergonomic Office Chair\",\"price\":199.99,\"image\":\"https://i.pinimg.com/736x/45/39/b2/4539b27f2a8c9b31f1de24acd515171e.jpg\",\"category\":\"Home & Garden\",\"stock\":7}",
         "{\"id\":4,\"name\":\"Digital Drawing Tablet\",\"price\":149.99,\"image\":\"https://c1.neweggimages.com/ProductImage/23-100-244-S07.jpg\",\"category\":\"Electronics\",\"stock\":12}",
-        "{\"id\":5,\"name\":\"Men's Classic T-Shirt\",\"price\":19.99,\"image\":\"http://localhost:8080/images/05.png\",\"category\":\"Apparel\",\"stock\":30}",
-        "{\"id\":6,\"name\":\"Gardening Tool Set\",\"price\":34.50,\"image\":\"http://localhost:8080/images/06.png\",\"category\":\"Home & Garden\",\"stock\":4}",
-        "{\"id\":7,\"name\":\"Science Fiction Novel\",\"price\":12.99,\"image\":\"http://localhost:8080/images/07.png\",\"category\":\"Books\",\"stock\":15}",
-        "{\"id\":8,\"name\":\"Smart Watch\",\"price\":120.00,\"image\":\"http://localhost:8080/images/08.png\",\"category\":\"Electronics\",\"stock\":3}",
-        "{\"id\":9,\"name\":\"Women's Yoga Pants\",\"price\":29.99,\"image\":\"http://localhost:8080/images/09.png\",\"category\":\"Apparel\",\"stock\":22}",
-        "{\"id\":10,\"name\":\"Coffee Maker\",\"price\":85.00,\"image\":\"http://localhost:8080/images/10.png\",\"category\":\"Home & Garden\",\"stock\":9}",
-        "{\"id\":11,\"name\":\"Cookbook: Italian Cuisine\",\"price\":25.00,\"image\":\"http://localhost:8080/images/11.png\",\"category\":\"Books\",\"stock\":14}",
-        "{\"id\":12,\"name\":\"4K LED Monitor\",\"price\":299.99,\"image\":\"http://localhost:8080/images/12.png\",\"category\":\"Electronics\",\"stock\":2}",
-        "{\"id\":13,\"name\":\"Winter Jacket\",\"price\":75.50,\"image\":\"http://localhost:8080/images/13.png\",\"category\":\"Apparel\",\"stock\":11}",
-        "{\"id\":14,\"name\":\"Decorative Wall Clock\",\"price\":39.99,\"image\":\"http://localhost:8080/images/14.png\",\"category\":\"Home & Garden\",\"stock\":0}",
-        "{\"id\":15,\"name\":\"Mystery Thriller Novel\",\"price\":15.99,\"image\":\"http://localhost:8080/images/15.png\",\"category\":\"Books\",\"stock\":16}",
-        "{\"id\":16,\"name\":\"Portable Power Bank\",\"price\":22.00,\"image\":\"http://localhost:8080/images/16.png\",\"category\":\"Electronics\",\"stock\":20}",
-        "{\"id\":17,\"name\":\"Casual Sneakers\",\"price\":55.00,\"image\":\"http://localhost:8080/images/17.png\",\"category\":\"Apparel\",\"stock\":5}",
-        "{\"id\":18,\"name\":\"Hand Mixer\",\"price\":45.00,\"image\":\"http://localhost:8080/images/18.png\",\"category\":\"Home & Garden\",\"stock\":8}",
-        "{\"id\":19,\"name\":\"History of Ancient Rome\",\"price\":18.75,\"image\":\"http://localhost:8080/images/19.png\",\"category\":\"Books\",\"stock\":10}",
-        "{\"id\":20,\"name\":\"Wireless Mouse\",\"price\":29.99,\"image\":\"http://localhost:8080/images/20.png\",\"category\":\"Electronics\",\"stock\":15}"
+        "{\"id\":5,\"name\":\"Men's Classic T-Shirt\",\"price\":19.99,\"image\":\"/images/05.png\",\"category\":\"Apparel\",\"stock\":30}",
+        "{\"id\":6,\"name\":\"Gardening Tool Set\",\"price\":34.50,\"image\":\"/images/06.png\",\"category\":\"Home & Garden\",\"stock\":4}",
+        "{\"id\":7,\"name\":\"Science Fiction Novel\",\"price\":12.99,\"image\":\"/images/07.png\",\"category\":\"Books\",\"stock\":15}",
+        "{\"id\":8,\"name\":\"Smart Watch\",\"price\":120.00,\"image\":\"/images/08.png\",\"category\":\"Electronics\",\"stock\":3}",
+        "{\"id\":9,\"name\":\"Women's Yoga Pants\",\"price\":29.99,\"image\":\"/images/09.png\",\"category\":\"Apparel\",\"stock\":22}",
+        "{\"id\":10,\"name\":\"Coffee Maker\",\"price\":85.00,\"image\":\"/images/10.png\",\"category\":\"Home & Garden\",\"stock\":9}",
+        "{\"id\":11,\"name\":\"Cookbook: Italian Cuisine\",\"price\":25.00,\"image\":\"/images/11.png\",\"category\":\"Books\",\"stock\":14}",
+        "{\"id\":12,\"name\":\"4K LED Monitor\",\"price\":299.99,\"image\":\"/images/12.png\",\"category\":\"Electronics\",\"stock\":2}",
+        "{\"id\":13,\"name\":\"Winter Jacket\",\"price\":75.50,\"image\":\"/images/13.png\",\"category\":\"Apparel\",\"stock\":11}",
+        "{\"id\":14,\"name\":\"Decorative Wall Clock\",\"price\":39.99,\"image\":\"/images/14.png\",\"category\":\"Home & Garden\",\"stock\":0}",
+        "{\"id\":15,\"name\":\"Mystery Thriller Novel\",\"price\":15.99,\"image\":\"/images/15.png\",\"category\":\"Books\",\"stock\":16}",
+        "{\"id\":16,\"name\":\"Portable Power Bank\",\"price\":22.00,\"image\":\"/images/16.png\",\"category\":\"Electronics\",\"stock\":20}",
+        "{\"id\":17,\"name\":\"Casual Sneakers\",\"price\":55.00,\"image\":\"/images/17.png\",\"category\":\"Apparel\",\"stock\":5}",
+        "{\"id\":18,\"name\":\"Hand Mixer\",\"price\":45.00,\"image\":\"/images/18.png\",\"category\":\"Home & Garden\",\"stock\":8}",
+        "{\"id\":19,\"name\":\"History of Ancient Rome\",\"price\":18.75,\"image\":\"/images/19.png\",\"category\":\"Books\",\"stock\":10}",
+        "{\"id\":20,\"name\":\"Wireless Mouse\",\"price\":29.99,\"image\":\"/images/20.png\",\"category\":\"Electronics\",\"stock\":15}"
     };
 
     public static void main(String[] args) throws IOException {
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+        int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
+        HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
 
         server.createContext("/products", MainServer::handleProducts);
         server.createContext("/auth", MainServer::handleAuth);
@@ -74,7 +75,7 @@ public class MainServer {
 
         server.setExecutor(Executors.newFixedThreadPool(12));
         server.start();
-        System.out.println("Backend server started on http://localhost:8080");
+        System.out.println("Backend server started on port " + port);
 
         Executors.newSingleThreadExecutor().submit(() -> {
             try {
@@ -705,10 +706,10 @@ public class MainServer {
             statement.executeUpdate("UPDATE products SET stock = 3 WHERE id = 8");  // Smart watch low-stock demo
             statement.executeUpdate("UPDATE products SET stock = 4 WHERE id = 6");  // Garden tools low-stock demo
             statement.executeUpdate("UPDATE products SET stock = 2 WHERE id = 12"); // 4K Monitor low-stock demo
-            statement.executeUpdate("UPDATE products SET image = 'http://localhost:8080/images/20.png' WHERE id = 20");
+            statement.executeUpdate("UPDATE products SET image = '/images/20.png' WHERE id = 20");
             for (int i = 5; i <= 19; i++) {
                 String imgName = String.format("%02d.png", i);
-                statement.executeUpdate("UPDATE products SET image = 'http://localhost:8080/images/" + imgName + "' WHERE id = " + i);
+                statement.executeUpdate("UPDATE products SET image = '/images/" + imgName + "' WHERE id = " + i);
             }
         }
     }
@@ -893,7 +894,7 @@ public class MainServer {
                 statement.setInt(1, nextId);
                 statement.setString(2, name);
                 statement.setDouble(3, price);
-                statement.setString(4, image.isBlank() ? "http://localhost:8080/images/20.png" : image);
+                statement.setString(4, image.isBlank() ? "/images/20.png" : image);
                 statement.setString(5, category);
                 statement.setInt(6, stock);
                 statement.executeUpdate();

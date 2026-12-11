@@ -30,3 +30,11 @@ backend/db.properties
 # Environment files
 .env
 .env.local
+# Sensitive database and deployment files
+backend/invetory.sql
+backend/ca/
+backend/TestTiDB.java
+.env
+.env.*
+*.log
+*.class

@@ -629,6 +629,23 @@
 
         const API_BASE_URL = 'http://localhost:8080';
 
+        const getImageUrl = (image) => {
+    if (!image) return '';
+
+    const value = String(image).trim();
+
+    // Keep external image URLs unchanged.
+    if (/^https?:\/\//i.test(value) &&
+        !/^http:\/\/localhost:8080\//i.test(value)) {
+        return value;
+    }
+
+    // Convert old localhost URLs and relative paths.
+    const path = value.replace(/^http:\/\/localhost:8080/i, '');
+
+    return `${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+};
+
         // ---------------- Toast Notification System ----------------
         const showToast = (message, type = 'info', duration = 3500) => {
             const container = document.getElementById('toastContainer');
@@ -808,7 +825,7 @@
                 card.className = 'group bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col';
                 card.innerHTML = `
                     <div class="relative overflow-hidden bg-slate-100 dark:bg-slate-700 aspect-video">
-                        <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        <img src="${getImageUrl(p.image)}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             onerror="this.src='https://placehold.co/400x300/e2e8f0/0f172a?text=${encodeURIComponent(p.name)}'">
                         <button class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 dark:bg-slate-800/90 text-slate-400 hover:text-rose-500 shadow-md flex items-center justify-center transition-colors ${isWishlisted ? 'text-rose-500' : ''}" 
                             data-id="${p.id}" title="${isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}">
@@ -941,7 +958,7 @@
                 const row = document.createElement('div');
                 row.className = 'flex items-center space-x-3 p-3 bg-slate-50 dark:bg-slate-700/50 rounded-xl border border-slate-100 dark:border-slate-700';
                 row.innerHTML = `
-                    <img src="${product.image}" alt="${product.name}" class="w-14 h-14 object-cover rounded-lg shrink-0" onerror="this.src='https://placehold.co/100x100?text=Item'">
+                    <img src="${getImageUrl(product.image)}" alt="${product.name}" class="w-14 h-14 object-cover rounded-lg shrink-0" onerror="this.src='https://placehold.co/100x100?text=Item'">
                     <div class="flex-grow min-w-0">
                         <h4 class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">${product.name}</h4>
                         <div class="text-xs text-slate-400">₹${product.price.toFixed(2)} each &bull; Available: ${product.stock}</div>
@@ -993,7 +1010,7 @@
                 const card = document.createElement('div');
                 card.className = 'flex items-center space-x-3 p-3 bg-slate-50 dark:bg-slate-700/50 rounded-xl border border-slate-100 dark:border-slate-700';
                 card.innerHTML = `
-                    <img src="${product.image}" alt="${product.name}" class="w-14 h-14 object-cover rounded-lg shrink-0">
+                    <img src="${getImageUrl(product.image)}" alt="${product.name}" class="w-14 h-14 object-cover rounded-lg shrink-0">
                     <div class="flex-grow min-w-0">
                         <h4 class="font-bold text-xs truncate">${product.name}</h4>
                         <p class="text-xs font-bold text-emerald-600">₹${product.price.toFixed(2)}</p>
@@ -1179,7 +1196,7 @@
             body.innerHTML = products.map(p => `
                 <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-700/30">
                     <td class="p-3 font-semibold flex items-center space-x-2">
-                        <img src="${p.image}" class="w-8 h-8 rounded object-cover" onerror="this.src='https://placehold.co/40x40'">
+                        <img src="${getImageUrl(p.image)}" class="w-8 h-8 rounded object-cover" onerror="this.src='https://placehold.co/40x40'">
                         <span class="truncate max-w-[180px]">${p.name}</span>
                     </td>
                     <td class="p-3 text-slate-500">${p.category}</td>
