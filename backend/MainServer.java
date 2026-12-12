@@ -693,9 +693,17 @@ public class MainServer {
                                 insertAdmin.setString(4, "ADMIN");
                                 insertAdmin.executeUpdate();
                             }
-                        } else {
-                            statement.executeUpdate("UPDATE users SET role = 'ADMIN' WHERE email = 'admin@inventory.com'");
-                        }
+                       } else {
+    String hashed = hashPassword(adminPassword);
+
+    try (PreparedStatement updateAdmin = connection.prepareStatement(
+            "UPDATE users SET password = ?, role = 'ADMIN' WHERE email = ?")) {
+
+        updateAdmin.setString(1, hashed);
+        updateAdmin.setString(2, "admin@inventory.com");
+        updateAdmin.executeUpdate();
+    }
+}
                     }
                 }
             }
