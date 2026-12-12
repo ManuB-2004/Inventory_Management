@@ -819,55 +819,35 @@ public class MainServer {
         }
     }
 
-    private static List<String> fetchUserOrders(String email) throws Exception {
-        List<String> orders = new ArrayList<>();
-        String query = "SELECT o.id, o.product_id, p.name as product_name, p.image, p.price, o.quantity, o.total_price, "
-                + "o.status, o.order_date, s.shipping_address "
-                + "FROM orders o "
-                + "LEFT JOIN products p ON o.product_id = p.id "
-                + "LEFT JOIN shipping s ON (s.product_id = o.product_id AND s.id = (SELECT MAX(id) FROM shipping WHERE product_id = o.product_id)) "
-                + "WHERE o.user_email = ? ORDER BY o.id DESC";
 
-        try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(query)) {
-            statement.setString(1, email);
-            try (ResultSet rs = statement.executeQuery()) {
-                while (rs.next()) {
-                    orders.add("{\"id\":" + rs.getInt("id")
-                            + ",\"product_id\":" + rs.getInt("product_id")
-                            + ",\"product_name\":" + jsonString(rs.getString("product_name"))
-                            + ",\"image\":" + jsonString(rs.getString("image"))
-                            + ",\"price\":" + rs.getDouble("price")
-                            + ",\"quantity\":" + rs.getInt("quantity")
-                            + ",\"total_price\":" + rs.getDouble("total_price")
-                            + ",\"status\":" + jsonString(rs.getString("status"))
-                            + ",\"order_date\":" + jsonString(rs.getString("order_date"))
-                            + ",\"shipping_address\":" + jsonString(rs.getString("shipping_address"))
-                            + "}");
-                }
-            }
-        }
-        return orders;
-    }
+private static List<String> fetchUserOrders(String email) throws Exception {
+    List<String> orders = new ArrayList<>();
 
-    private static List<String> fetchAllOrders() throws Exception {
-        List<String> orders = new ArrayList<>();
-        String query = "SELECT o.id, o.user_email, o.product_id, p.name as product_name, p.price, o.quantity, "
-                + "o.total_price, o.status, o.order_date, s.user_name, s.shipping_address "
-                + "FROM orders o "
-                + "LEFT JOIN products p ON o.product_id = p.id "
-                + "LEFT JOIN shipping s ON (s.product_id = o.product_id AND s.id = (SELECT MAX(id) FROM shipping WHERE product_id = o.product_id)) "
-                + "ORDER BY o.id DESC";
+    String query = "SELECT o.id, o.product_id, "
+            + "p.name AS product_name, p.image, p.price, "
+            + "o.quantity, o.total_price, o.status, o.order_date, "
+            + "s.shipping_address "
+            + "FROM orders o "
+            + "LEFT JOIN products p ON o.product_id = p.id "
+            + "LEFT JOIN ("
+            + "SELECT product_id, MAX(id) AS max_id "
+            + "FROM shipping GROUP BY product_id"
+            + ") latest ON latest.product_id = o.product_id "
+            + "LEFT JOIN shipping s ON s.id = latest.max_id "
+            + "WHERE o.user_email = ? "
+            + "ORDER BY o.id DESC";
 
-        try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(query);
-             ResultSet rs = statement.executeQuery()) {
+    try (Connection connection = DBConnection.getConnection();
+         PreparedStatement statement = connection.prepareStatement(query)) {
+
+        statement.setString(1, email);
+
+        try (ResultSet rs = statement.executeQuery()) {
             while (rs.next()) {
                 orders.add("{\"id\":" + rs.getInt("id")
-                        + ",\"user_email\":" + jsonString(rs.getString("user_email"))
-                        + ",\"user_name\":" + jsonString(rs.getString("user_name"))
                         + ",\"product_id\":" + rs.getInt("product_id")
                         + ",\"product_name\":" + jsonString(rs.getString("product_name"))
+                        + ",\"image\":" + jsonString(rs.getString("image"))
                         + ",\"price\":" + rs.getDouble("price")
                         + ",\"quantity\":" + rs.getInt("quantity")
                         + ",\"total_price\":" + rs.getDouble("total_price")
@@ -877,8 +857,52 @@ public class MainServer {
                         + "}");
             }
         }
-        return orders;
     }
+
+    return orders;
+}
+
+
+   
+private static List<String> fetchAllOrders() throws Exception {
+    List<String> orders = new ArrayList<>();
+
+    String query = "SELECT o.id, o.user_email, o.product_id, "
+            + "p.name AS product_name, p.price, o.quantity, "
+            + "o.total_price, o.status, o.order_date, "
+            + "s.user_name, s.shipping_address "
+            + "FROM orders o "
+            + "LEFT JOIN products p ON o.product_id = p.id "
+            + "LEFT JOIN ("
+            + "SELECT product_id, MAX(id) AS max_id "
+            + "FROM shipping GROUP BY product_id"
+            + ") latest ON latest.product_id = o.product_id "
+            + "LEFT JOIN shipping s ON s.id = latest.max_id "
+            + "ORDER BY o.id DESC";
+
+    try (Connection connection = DBConnection.getConnection();
+         PreparedStatement statement = connection.prepareStatement(query);
+         ResultSet rs = statement.executeQuery()) {
+
+        while (rs.next()) {
+            orders.add("{\"id\":" + rs.getInt("id")
+                    + ",\"user_email\":" + jsonString(rs.getString("user_email"))
+                    + ",\"user_name\":" + jsonString(rs.getString("user_name"))
+                    + ",\"product_id\":" + rs.getInt("product_id")
+                    + ",\"product_name\":" + jsonString(rs.getString("product_name"))
+                    + ",\"price\":" + rs.getDouble("price")
+                    + ",\"quantity\":" + rs.getInt("quantity")
+                    + ",\"total_price\":" + rs.getDouble("total_price")
+                    + ",\"status\":" + jsonString(rs.getString("status"))
+                    + ",\"order_date\":" + jsonString(rs.getString("order_date"))
+                    + ",\"shipping_address\":" + jsonString(rs.getString("shipping_address"))
+                    + "}");
+        }
+    }
+
+    return orders;
+}
+
 
     private static void updateOrderStatus(int orderId, String status) throws Exception {
         try (Connection connection = DBConnection.getConnection();
