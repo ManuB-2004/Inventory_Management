@@ -121,7 +121,22 @@ Then visit `http://localhost:3000`
 - **Admin Role Protection** - Endpoint-level authorization checks
 
 ## Screenshots
-*Add screenshots here once deployed*
+## Screenshots
+
+### Products
+![Products](screenshots/products.png)
+
+### Registration
+![Registration](screenshots/register.png)
+
+### Shopping Cart
+![Shopping Cart](screenshots/cart.png)
+
+### Orders
+![Orders](screenshots/orders.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin%20dashboard.png)
 
 ## License
 MIT License - Feel free to use for learning or commercial projects.
